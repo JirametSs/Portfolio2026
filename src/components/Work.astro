@@ -1,0 +1,182 @@
+---
+const projects = [
+	{
+		title: 'Lumen · E-commerce',
+		image: '/images/website1.png',
+	},
+	{
+		title: 'Orbit · Brand Identity',
+		image: '/images/website2.png',
+	},
+	{
+		title: 'Pocket · Mobile Banking',
+		image: '/images/website3.png',
+	},
+];
+---
+
+<section id="work" class="relative py-32">
+	<div class="mx-auto max-w-5xl px-6">
+		<div class="mb-16 flex flex-wrap items-end justify-between gap-6">
+			<div>
+				<p data-reveal data-i18n="work.eyebrow" class="eyebrow">Selected work</p>
+				<h2 data-reveal data-i18n-html="work.title" class="mt-6 text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+					ผลงานที่<span class="text-gradient">ภูมิใจ</span>
+				</h2>
+			</div>
+
+			<!-- arrow controls -->
+			<div data-reveal class="flex items-center gap-3">
+				<button
+					type="button"
+					data-work-prev
+					aria-label="Previous"
+					class="group flex h-11 w-11 items-center justify-center rounded-full border border-neutral-800 bg-neutral-950/60 text-neutral-300 transition-colors hover:border-neutral-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+				>
+					<svg class="h-4 w-4 transition-transform group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M15 18l-6-6 6-6" />
+					</svg>
+				</button>
+				<button
+					type="button"
+					data-work-next
+					aria-label="Next"
+					class="group flex h-11 w-11 items-center justify-center rounded-full border border-neutral-800 bg-neutral-950/60 text-neutral-300 transition-colors hover:border-neutral-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+				>
+					<svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M9 6l6 6-6 6" />
+					</svg>
+				</button>
+			</div>
+		</div>
+
+		<!-- carousel -->
+		<div data-reveal class="relative">
+			<ul
+				data-work-track
+				class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2"
+			>
+				{
+					projects.map((p, i) => (
+						<li
+							data-work-slide
+							class="relative shrink-0 basis-full snap-center"
+						>
+							<div class="group relative overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-950/60">
+								<div class="relative aspect-[16/9] overflow-hidden">
+									<img
+										src={p.image}
+										alt={p.title}
+										loading={i === 0 ? 'eager' : 'lazy'}
+										class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+									/>
+									<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950/60 via-transparent to-transparent" />
+								</div>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+
+			<!-- progress dots -->
+			<div class="mt-8 flex items-center justify-center gap-2">
+				{
+					projects.map((_, i) => (
+						<button
+							type="button"
+							data-work-dot
+							data-index={i}
+							aria-label={`Go to slide ${i + 1}`}
+							class="h-1.5 w-6 rounded-full bg-neutral-800 transition-all duration-300 data-[active=true]:w-10 data-[active=true]:bg-gradient-to-r data-[active=true]:from-indigo-400 data-[active=true]:via-fuchsia-400 data-[active=true]:to-pink-400"
+						/>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+	.no-scrollbar {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
+</style>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	gsap.registerPlugin(ScrollTrigger);
+
+	gsap.utils.toArray<HTMLElement>('#work [data-reveal]').forEach((el, i) => {
+		gsap.from(el, {
+			y: 30,
+			opacity: 0,
+			duration: 0.8,
+			delay: i * 0.05,
+			ease: 'power3.out',
+			scrollTrigger: { trigger: el, start: 'top 88%' },
+		});
+	});
+
+	// carousel
+	const track = document.querySelector<HTMLElement>('[data-work-track]');
+	const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-work-slide]'));
+	const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-work-dot]'));
+	const prevBtn = document.querySelector<HTMLButtonElement>('[data-work-prev]');
+	const nextBtn = document.querySelector<HTMLButtonElement>('[data-work-next]');
+
+	if (track && slides.length) {
+		let current = 0;
+
+		const scrollTo = (i: number) => {
+			const target = slides[i];
+			if (!target) return;
+			track.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+		};
+
+		const updateState = () => {
+			// find the slide closest to current scroll position
+			const trackLeft = track.scrollLeft;
+			let nearest = 0;
+			let minDist = Infinity;
+			slides.forEach((s, i) => {
+				const d = Math.abs(s.offsetLeft - trackLeft);
+				if (d < minDist) {
+					minDist = d;
+					nearest = i;
+				}
+			});
+			current = nearest;
+
+			dots.forEach((dot, i) => {
+				dot.dataset.active = String(i === current);
+			});
+			if (prevBtn) prevBtn.disabled = current === 0;
+			if (nextBtn) nextBtn.disabled = current === slides.length - 1;
+		};
+
+		prevBtn?.addEventListener('click', () => scrollTo(Math.max(0, current - 1)));
+		nextBtn?.addEventListener('click', () =>
+			scrollTo(Math.min(slides.length - 1, current + 1)),
+		);
+		dots.forEach((dot) => {
+			dot.addEventListener('click', () => scrollTo(Number(dot.dataset.index)));
+		});
+
+		let rafId: number | null = null;
+		track.addEventListener('scroll', () => {
+			if (rafId != null) return;
+			rafId = requestAnimationFrame(() => {
+				updateState();
+				rafId = null;
+			});
+		});
+
+		window.addEventListener('resize', updateState);
+		updateState();
+	}
+</script>

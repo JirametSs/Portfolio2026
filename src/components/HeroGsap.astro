@@ -1,0 +1,105 @@
+---
+// Hero: split-char reveal + floating orbs + parallax
+import Lanyard from './Lanyard/Lanyard.tsx';
+const line1 = 'Designing digital';
+const line2 = 'experiences';
+---
+
+<section id="top" class="relative flex min-h-screen items-center overflow-hidden px-6 pt-24">
+	<!-- layered background -->
+	<div class="absolute inset-0 -z-20 bg-grid opacity-40"></div>
+	<div data-hero="bg" class="pointer-events-none absolute inset-0 -z-10">
+		<div class="orb-1 absolute left-[8%] top-[18%] h-[360px] w-[360px] rounded-full bg-indigo-500/25 blur-3xl"></div>
+		<div class="orb-2 absolute right-[6%] top-[40%] h-[440px] w-[440px] rounded-full bg-fuchsia-500/25 blur-3xl"></div>
+		<div class="orb-1 absolute bottom-[8%] left-[45%] h-[280px] w-[280px] rounded-full bg-pink-500/20 blur-3xl"></div>
+	</div>
+
+	<!-- draggable lanyard (right side on desktop, hidden on small) -->
+	<div class="pointer-events-none absolute inset-y-0 -right-[12%] z-10 hidden w-[55%] lg:block">
+		<div class="pointer-events-auto h-full w-full">
+			<Lanyard client:only="react" />
+		</div>
+	</div>
+
+	<div class="relative mx-auto w-full max-w-6xl">
+		<p data-hero="eyebrow" class="eyebrow mb-6">
+			<span class="relative flex h-2 w-2">
+				
+			</span>
+			<span data-i18n="hero.eyebrow">Available for work · 2026</span>
+		</p>
+
+		<h1 class="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl lg:text-[7.5rem]">
+			<span data-split class="block">{line1}</span>
+			<span data-split class="block">{line2}</span>
+			<span data-hero="year" class="block text-gradient">2026</span>
+		</h1>
+
+		<p data-hero="subtitle" data-i18n="hero.subtitle" class="mt-10 max-w-2xl text-lg text-neutral-300 sm:text-xl">
+			สวัสดีครับ ผม จิรเมธ พุ่มวัชระ ครับ ปัจจุบันเรียนจบการศึกษามหาวิทยาลัยเชียงใหม่ ตอนนี้เป็น freelance ตำแหน่ง Web Developer และ Data Analyst ครับ
+		</p>
+
+		<div data-hero="cta" class="mt-12 flex flex-wrap items-center gap-4">
+			<a
+				href="#work"
+				class="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-6 py-3 text-sm font-medium text-neutral-900 transition hover:bg-neutral-100"
+			>
+				<span data-i18n="hero.cta.work">ดูผลงาน</span>
+				<span class="transition-transform group-hover:translate-x-1">→</span>
+			</a>
+			<a
+				href="#contact"
+				data-i18n="hero.cta.contact"
+				class="rounded-full border border-neutral-700 px-6 py-3 text-sm font-medium text-neutral-100 transition hover:border-neutral-300 hover:bg-white/5"
+			>
+				ติดต่อผม
+			</a>
+			
+		</div>
+
+		<div data-hero="meta" class="mt-24 flex flex-wrap items-center gap-x-10 gap-y-4 text-xs uppercase tracking-widest text-neutral-500">
+			<span data-i18n="hero.meta.location">Based in ChiangMai</span>
+			<span class="hidden h-px w-8 bg-neutral-700 sm:block"></span>
+			<span data-i18n="hero.meta.status">Available for freelance</span>
+			<span class="hidden h-px w-8 bg-neutral-700 sm:block"></span>
+			<span data-i18n="hero.meta.stack">React · Astro · Figma</span>
+		</div>
+	</div>
+
+	
+</section>
+
+<script>
+	import { gsap } from 'gsap';
+
+	// split each [data-split] line into chars
+	document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+		const text = el.textContent || '';
+		el.textContent = '';
+		text.split('').forEach((ch) => {
+			const span = document.createElement('span');
+			span.className = 'char';
+			span.textContent = ch === ' ' ? '\u00A0' : ch;
+			el.appendChild(span);
+		});
+	});
+
+	const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+	tl.from('[data-hero="eyebrow"]', { y: 20, opacity: 0, duration: 0.7 })
+		.from(
+			'[data-split] .char',
+			{ yPercent: 110, opacity: 0, duration: 0.9, stagger: 0.018 },
+			'-=0.3'
+		)
+		.from('[data-hero="year"]', { y: 30, opacity: 0, duration: 0.8 }, '-=0.6')
+		.from('[data-hero="subtitle"]', { y: 20, opacity: 0, duration: 0.7 }, '-=0.4')
+		.from('[data-hero="cta"] > *', { y: 20, opacity: 0, stagger: 0.08, duration: 0.6 }, '-=0.4')
+		.from('[data-hero="meta"] > *', { opacity: 0, stagger: 0.06, duration: 0.5 }, '-=0.3');
+
+	// bg parallax
+	window.addEventListener('scroll', () => {
+		const y = window.scrollY * 0.25;
+		gsap.to('[data-hero="bg"]', { y, duration: 0.6, overwrite: true });
+	});
+</script>

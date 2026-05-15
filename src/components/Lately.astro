@@ -1,0 +1,70 @@
+---
+// "Now page" vibe — สิ่งที่ทำ/อ่าน/ฟัง/เรียนอยู่ตอนนี้
+const blocks = [
+	{ id: 'b1' },
+	{ id: 'b2' },
+	{ id: 'b3' },
+	{ id: 'b4' },
+	{ id: 'b5' },
+];
+---
+
+<section id="lately" class="relative py-32">
+	<div class="mx-auto max-w-5xl px-6">
+		<header class="mb-20 flex flex-wrap items-end justify-between gap-6">
+			<div>
+				<p data-reveal data-i18n="lately.eyebrow" class="eyebrow">Lately</p>
+				<h2 data-reveal data-i18n-html="lately.title" class="mt-6 text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+					ช่วงนี้กำลัง<span class="text-gradient">…</span>
+				</h2>
+			</div>
+			<div data-reveal class="text-right text-xs tracking-widest text-neutral-500">
+				<p data-i18n="lately.updatedLabel">Last updated</p>
+				<p data-i18n="lately.updatedValue" class="mt-1 text-neutral-300">May 2026</p>
+			</div>
+		</header>
+
+		<ul class="divide-y divide-neutral-900 border-y border-neutral-900">
+			{blocks.map((b) => (
+				<li
+					data-reveal
+					class="group grid grid-cols-[7rem_1fr] items-start gap-6 py-8 transition-colors hover:bg-white/[0.02] sm:grid-cols-[11rem_1fr_auto] sm:gap-10 sm:px-4"
+				>
+					<span data-i18n={`lately.${b.id}.label`} class="pt-1 text-xs uppercase tracking-[0.25em] text-neutral-500 sm:text-sm">
+						—
+					</span>
+					<div class="min-w-0">
+						<p data-i18n={`lately.${b.id}.title`} class="truncate text-xl font-semibold text-white transition-transform duration-500 group-hover:translate-x-1 sm:text-2xl">
+							—
+						</p>
+						<p data-i18n={`lately.${b.id}.sub`} class="mt-1 text-sm text-neutral-400 sm:text-base">—</p>
+					</div>
+					<span data-i18n={`lately.${b.id}.meta`} class="col-span-2 justify-self-start rounded-full border border-neutral-800 px-3 py-1 text-xs text-neutral-500 sm:col-span-1 sm:justify-self-end">
+						—
+					</span>
+				</li>
+			))}
+		</ul>
+
+		<p data-reveal data-i18n-html="lately.footer" class="mt-8 text-sm text-neutral-500">
+			ได้แรงบันดาลใจจากหน้า <span class="text-neutral-300">/now</span> ของ Derek Sivers — อัปเดตเมื่อชีวิตเปลี่ยน
+		</p>
+	</div>
+</section>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	gsap.registerPlugin(ScrollTrigger);
+
+	gsap.utils.toArray<HTMLElement>('#lately [data-reveal]').forEach((el, i) => {
+		gsap.from(el, {
+			y: 30,
+			opacity: 0,
+			duration: 0.8,
+			delay: i * 0.04,
+			ease: 'power3.out',
+			scrollTrigger: { trigger: el, start: 'top 90%' },
+		});
+	});
+</script>

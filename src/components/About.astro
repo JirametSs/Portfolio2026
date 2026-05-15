@@ -1,0 +1,76 @@
+---
+const skills = [
+	'TypeScript', 'React', 'Astro', 'Next.js', 'Tailwind CSS',
+	'GSAP', 'Framer Motion', 'Figma', 'Three.js', 'Node.js',
+];
+
+const highlights = [
+	{ key: 'focus' },
+	{ key: 'stack' },
+	{ key: 'based' },
+	{ key: 'since' },
+];
+---
+
+<section id="about" class="relative mx-auto max-w-6xl px-6 py-32">
+	<div class="grid gap-16 lg:grid-cols-[1fr_1.2fr]">
+		<div class="lg:sticky lg:top-28 lg:self-start">
+			<p data-reveal data-i18n="about.eyebrow" class="eyebrow">About</p>
+			<h2 data-reveal data-i18n-html="about.title" class="mt-6 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-6xl">
+				เล่าเรื่องด้วย<br />
+				<span class="text-gradient">code &amp; design</span>
+			</h2>
+
+			<dl data-reveal class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-800">
+				{highlights.map((h) => (
+					<div class="bg-neutral-950 p-5">
+						<dt data-i18n={`about.${h.key}.k`} class="text-xs uppercase tracking-widest text-neutral-500">{h.key}</dt>
+						<dd data-i18n={`about.${h.key}.v`} class="mt-2 text-sm font-medium text-neutral-100">—</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+
+		<div class="space-y-6 text-lg leading-relaxed text-neutral-300">
+			<p data-reveal data-i18n="about.p1" class="text-2xl leading-snug text-neutral-100 sm:text-3xl">
+				5 ปีที่ผ่านมา ผมช่วย startup และแบรนด์ต่างๆ เปลี่ยนไอเดียให้กลายเป็น product ที่ใช้งานจริง
+			</p>
+			<p data-reveal data-i18n="about.p2">
+				โฟกัสที่ความเรียบง่าย ประสิทธิภาพ และรายละเอียดเล็กๆ ที่ทำให้ผู้ใช้รู้สึก "ว้าว"
+				ทำงานตั้งแต่ research, design system, ไปจนถึง production build
+			</p>
+			<p data-reveal data-i18n="about.p3">
+				ผมเชื่อว่า interface ที่ดีต้องทั้งสวยและเข้าใจง่าย — สองอย่างนี้ไม่ได้ขัดแย้งกัน
+				แต่ต้องออกแบบมาอย่างตั้งใจในทุก pixel และทุก interaction
+			</p>
+
+			<div data-reveal class="pt-6">
+				<p data-i18n="about.skillsLabel" class="mb-4 text-sm uppercase tracking-widest text-neutral-500">Tech I love</p>
+				<div class="flex flex-wrap gap-2">
+					{skills.map((s) => (
+						<span class="group relative rounded-full border border-neutral-800 bg-neutral-900/60 px-3.5 py-1.5 text-sm text-neutral-300 transition hover:border-fuchsia-500/60 hover:text-white">
+							<span class="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-500/10 to-fuchsia-500/10 opacity-0 transition-opacity group-hover:opacity-100"></span>
+							<span class="relative">{s}</span>
+						</span>
+					))}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	gsap.registerPlugin(ScrollTrigger);
+
+	gsap.utils.toArray<HTMLElement>('#about [data-reveal]').forEach((el) => {
+		gsap.from(el, {
+			y: 40,
+			opacity: 0,
+			duration: 0.9,
+			ease: 'power3.out',
+			scrollTrigger: { trigger: el, start: 'top 85%' },
+		});
+	});
+</script>

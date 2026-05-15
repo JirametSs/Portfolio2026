@@ -1,0 +1,45 @@
+---
+const rowA = ['Design', 'Develop', 'Animate', 'Ship', 'Iterate', 'Delight'];
+const rowB = ['UI / UX', 'Motion', 'Branding', 'Web App', '3D / WebGL', 'Systems'];
+---
+
+<section class="relative isolate overflow-hidden border-y border-neutral-900 bg-neutral-950 py-20">
+	<div
+		class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,_rgba(217,70,239,0.1),_transparent_60%)]"
+	></div>
+
+	<div class="flex flex-col gap-4">
+		<!-- row 1 -->
+		<div class="marquee-row overflow-hidden">
+			<div class="marquee-track flex w-max items-center">
+				{[...rowA, ...rowA].map((w, i) => (
+					<div class="flex shrink-0 items-center gap-10 pr-10 text-[clamp(2.25rem,6.5vw,5rem)] font-semibold leading-none tracking-tight whitespace-nowrap">
+						<span class={i % 2 === 0 ? 'marquee-fill' : 'marquee-stroke'}>{w}</span>
+						<svg
+							class="marquee-spin h-[0.5em] w-[0.5em] shrink-0 text-fuchsia-500"
+							viewBox="0 0 24 24"
+							aria-hidden="true"
+						>
+							<path
+								d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"
+								fill="currentColor"
+							/>
+						</svg>
+					</div>
+				))}
+			</div>
+		</div>
+
+		<!-- row 2 (reverse) -->
+		<div class="marquee-row overflow-hidden">
+			<div class="marquee-track is-reverse flex w-max items-center">
+				{[...rowB, ...rowB].map((w, i) => (
+					<div class="flex shrink-0 items-center gap-10 pr-10 text-[clamp(2.25rem,6.5vw,5rem)] font-semibold leading-none tracking-tight whitespace-nowrap">
+						<span class={i % 2 === 0 ? 'marquee-stroke' : 'marquee-fill'}>{w}</span>
+						<span class="h-[0.3em] w-[0.3em] shrink-0 rounded-full bg-neutral-600"></span>
+					</div>
+				))}
+			</div>
+		</div>
+	</div>
+</section>
